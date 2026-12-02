@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { background: #08080a; -webkit-tap-highlight-color: transparent; }
+body { @apply bg-obsidian font-sans text-bone antialiased; min-height: 100vh; }
+::selection { background: #c7ccd4; color: #08080a; }
+:focus-visible { outline: 2px solid #c7ccd4; outline-offset: 3px; border-radius: 6px; }
+input[type='color'] { -webkit-appearance: none; padding: 0; border: 0; background: none; }
+input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
+input[type='color']::-webkit-color-swatch { border: 1px solid #ffffff22; border-radius: 10px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-40 active:scale-[.98]; }
+  .btn-primary { @apply bg-bone text-obsidian hover:bg-silver; }
+  .btn-ghost { @apply border border-white/15 text-bone hover:border-white/40 hover:bg-white/5; }
+  .btn-danger { @apply border border-red-400/40 text-red-300 hover:bg-red-500/10; }
+  .btn-sm { @apply px-4 py-2 text-xs; }
+  .panel { @apply rounded-3xl border border-white/10 bg-graphite/80; }
+  .field { @apply w-full rounded-xl border border-white/10 bg-obsidian px-4 py-3 text-sm text-bone placeholder:text-ash/70 transition focus:border-silver/60 focus:outline-none; }
+  .label { @apply mb-1.5 block text-sm font-medium text-silver; }
+  .chip { @apply inline-flex items-center rounded-full border border-white/15 px-2.5 py-0.5 text-xs text-silver; }
+  .metal { background: linear-gradient(135deg, #f4f4f2 0%, #c7ccd4 38%, #8b909a 60%, #e6e8ec 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

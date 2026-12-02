@@ -1,0 +1,5 @@
+# Optional: enables real clothing-category detection (SegFormer).
+# Large download (~200 MB for torch CPU). Install ONLY if you want category detection:
+#   pip install -r ai-engine/requirements-optional.txt
+torch
+transformers
